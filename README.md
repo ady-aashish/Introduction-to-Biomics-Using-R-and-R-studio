@@ -1,5 +1,5 @@
 # Introduction-to-Biomics-Using-R-and-R-studio
-A beginner-friendly project exploring biological data analysis using R and RStudio. Learn to work with FASTA sequences, analyse gene expression, calculate averages, identify expression patterns, and create bar charts and data visualisations using R and ggplot2. Includes practical exercises, scripts and learning notes.
+A beginner-friendly project exploring biological data analysis using R and RStudio used creating over 2,000 lines of codes. Learn to work with FASTA sequences, analyse gene expression, calculate averages, identify expression patterns, and create bar charts and data visualisations using R and ggplot2. Includes practical exercises, scripts and learning notes.
 # Introduction to Biomics Using R and RStudio
 
 *A beginner-friendly, hands-on journey into biological data analysis using R and RStudio.*
@@ -8,7 +8,7 @@ A beginner-friendly project exploring biological data analysis using R and RStud
 
 Welcome to my learning repository!
 
-I created this project to explore how R and RStudio can be used to understand, process, analyse and visualise biological data.
+I created this project using over 2,000 lines of codes to explore how R and RStudio can be used to understand, process, analyse and visualise biological data.
 
 This repository documents my learning journey through practical exercises, R scripts, notes and examples. It is intended for students and beginners who want to develop foundational programming skills and become familiar with biological data analysis.
 
