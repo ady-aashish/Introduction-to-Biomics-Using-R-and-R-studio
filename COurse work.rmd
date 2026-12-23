@@ -1,0 +1,1669 @@
+---
+title: "Introduction to R and R studio"
+author: "Aaditya Aashish"
+date: "2026-12-13"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+5+3
+
+10-4
+
+6*7
+
+20/4
+
+2^3
+
+#create variables
+
+my_age <-23
+
+my_name <- "Aaditya"
+
+my_height <- 172
+
+#view what's stored
+
+my_age
+
+my_name
+
+my_height
+ #Assign a message to a variable
+
+my_first_message <- "Hello, world! Welcome to R "
+
+ print(my_first_message)
+
+[1] "Hello, world! Welcome to R "
+ my_first_message
+
+[1] "Hello, world! Welcome to R "
+
+# Get help for a specific function
+
+ help("mean")
+ 
+?mean  #shortcut for help
+
+# Get Examples for a function
+
+example(mean)
+
+mean> x <- c(0:10, 50)
+
+mean> xm <- mean(x)
+
+mean> c(xm, mean(x, trim = 0.10))
+
+[1] 8.75 5.50
+
+# This is a comment - R ignores this line
+
+ x <- 10 # This is also a comment (after the code)
+ 
+ #A multi-line comment can be written
+ 
+ #This function calculates the mean
+ 
+ #of a set of numbers
+
+# R STyle Guideline its goog to use descriptive names with underscores
+ gene_expression_data <- c(2.3, 4.1, 3.8)
+
+ #Avoid
+
+x <- c(2.3, 4.1, 3.8)
+#spacing always put space around operators
+
+# #example result <- ( a + b) * c is clear and easy to read as it is well spaced
+
+# #R is also case-sensitive
+
+ MyVariable <- 190
+ 
+ myvariable <- 250
+ 
+ print(MyVariable)
+ 
+[1] 190
+
+myvariable #returns that is prints 250
+
+[1] 250
+
+ # #Always save your work with .R extension. Never forget it
+  
+  #Try performing simple calculations such as Sum average subtraction 
+  
+#  #multiplication and division and assiging vaaribales now
+# Dont forget to check out and explore the built-in help and examples function of R
+# there you will find tons of help and examples of various function in R
+
+# #BASIC variable assignment
+
+# FASTA sequences used represent  human insulin (INS) and Growth hormone (GH1)
+ 
+ # sequences are taken from NCBI Nucleotide databse
+ 
+ 
+> # Variable assignment using assignment operator <- to store
+values in variables
+
+> #Basic variable assignment
+
+> gene_name <- "BRCA1"
+
+> expression_level <-15.7
+
+> sample_count<- 100
+
+> is_significant <- TRUE
+
+> #Display variables
+
+> gene_name
+
+[1] "BRCA1"
+
+> expression_level
+
+[1] 15.7
+
+> sample_count
+
+[1] 100
+
+> is_significant
+
+[1] TRUE
+
+> #good-variable practice
+
+> # #start with letter or dot eg .host or host
+
+># #use letters, numbers, dots, underscores
+
+> # #case sensitive
+
+> # no reserved words
+ # use descriptive names#
+ 
+ > # R has 5 data types
+ 
+> # logical (boolean), Numeric, Integer, character and complex
+
+> # these are discussed below
+> #logical 
+
+> # #1. Creating logical variable
+
+> #creating logical variable
+
+> gene_is_expressed <- True
+
+Error: object 'True' not found    #REMEBER R IS CASE SENSITIVE
+
+> gene_is_expressed <- TRUE  
+ 
+ #THIS MAKES ABOVE DATA TYPE REGISTERED FOR FUTURE USE
+ 
+ > has_mutation <- TRUE
+ 
+> high_expression <- expression_level > 10
+
+> print(high_expression)  #will show TRUE if expression 
+
+[1] TRUE    
+
+#this means expression_count is greater than 10
+
+> #Use in biological contexts
+
+> is_cancer_gene <- TRUE
+
+> responds_to_drug <- FALSE
+
+> above_threshold <- expression_level > 5.0
+
+# #2 exploring numerical data type
+> #Expression levels
+> gene_expression <- 12.7
+> protein_concentration <- 0.45
+> fold_change <- 2.3
+> #Measurements
+> patient_weight <- 68.5
+> tumor_diameter <- 15.2
+> temperature <- 37.0
+> 
+> 
+> #Can also handle integers as numeric
+> sample_size <- 150
+> time_point <- 24
+
+# #3. exploring integer data type
+> #Create integers explicitly with 'L' suffix
+
+> read_count <- 1000L
+
+> patient_id <- 12345L
+
+> chromosome_number <- 21L
+
+> #Check data type
+
+> class(read_count)    #Should show "integer"
+
+[1] "integer"
+
+> class(1000)          #Shows "numeric" (not integer!)
+
+[1] "numeric"
+> 
+> 
+> #Common integer uses
+
+> number_of_genes <- 20000L
+
+> sample_replicate <- 3L
+
+> batch_number <- 1L
+
+# #4 Explore Character (string) Data type
+
+> #Basic character variables
+
+> gene_symbol <- "BRCA1"
+
+> sample_type <- "tumor"
+
+> treatment <- "chemotherapy"
+
+> #Multiple words (use quotes)
+
+> patient_diagnosis <- "breast cancer stage II"
+
+> experiment_title <- "RNA-seq analysis of drug response"
+> 
+> 
+> #Special characters
+
+> file_path <- "/home/user/data/expression_matrix.csv"
+
+> sequence <- "ATGCGTACGATCG"
+
+ # #5 exploring complex data type
+ 
+> #Complex numbers (rarely used in basic omics)
+
+> complex_number <- 3 + 4i
+
+> signal_analysis <- complex(real = c(1, 2), imaginary = c(3, 4))
+
+> #Most biologists won't use complex numbers frequently
+
+> #But they appear in advanced signal processing and Fourier transforms
+
+#Understanding Your Data Types Essential functions for checking data types:
+> #Check the type of any variable
+
+> typeof(gene_name)        #Shows internal storage type
+
+[1] "character"
+> class(expression_level)  #Shows object class
+
+[1] "numeric"
+> str(sample_count)        #Shows structure
+
+ num 100
+
+> #Practical example
+
+> my_data <- 15.7
+
+> typeof(my_data)     #"double"
+
+[1] "double"
+
+> class(my_data)      #"numeric"
+
+[1] "numeric"
+> is.numeric(my_data) #TRUE
+
+[1] TRUE
+
+> is.character(my_data) #FALSE
+
+[1] FALSE
+
+> #Basic Arithmetic Operations
+
+> #R excels at mathematical operations essential for biological data analysis:
+
+> #Basic operations
+
+> a <- 10
+
+> b <- 3
+
+> addition <- a + b        #13
+
+> subtraction <- a - b     #7
+
+> multiplication <- a * b  #30
+
+> division <- a / b        #3.333333
+
+> exponentiation <- a^b    #1000 (10 to the power of 3)
+
+> modulus <- a %% b        #1 (remainder after division)
+
+ #Biological Applications of Arithmetic
+> #Calculate fold change
+
+> control_expression <- 5.2
+
+> treatment_expression <- 15.6
+
+> fold_change <- treatment_expression / control_expression
+
+> print(paste("Fold change:", fold_change))
+
+[1] "Fold change: 3"
+> #Convert temperature scales
+
+> celsius <- 25
+
+> fahrenheit <- (celsius * 9/5) + 32
+
+> print(paste("Temperature:", fahrenheit, "°F"))
+
+[1] "Temperature: 77 °F"
+> 
+> 
+> #Calculate concentration dilutions
+
+> stock_concentration <- 1000  # μg/ml
+
+> dilution_factor <- 50
+
+> final_concentration <- stock_concentration / dilution_factor
+
+> print(paste("Final concentration:", final_concentration, "μg/ml"))
+
+[1] "Final concentration: 20 μg/ml"
+> 
+> 
+> #Normalize expression values
+
+> expression_values <- c(100, 150, 200, 75)
+
+> max_value <- max(expression_values)
+
+> normalized_values <- expression_values / max_value
+
+> print(normalized_values)
+
+[1] 0.500 0.750 1.000 0.375
+
+ #R follows mathematical order of operations (PEMDAS):
+ 
+> #Without parentheses
+
+> result1 <- 2 + 3 * 4     #= 14 (multiplication first)
+
+> #With parentheses to change order
+
+> result2 <- (2 + 3) * 4   #= 20 (addition first)
+> 
+> 
+> #Complex biological calculation
+
+> #Calculate normalized expression per million reads
+
+> raw_counts <- 1000
+
+> total_reads <- 50000000
+
+> gene_length <- 2500
+>
+> #RPKM calculation: (reads * 10^9) / (total_reads * gene_length)
+
+> rpkm <- (raw_counts * 10^9) / (total_reads * gene_length)
+
+> print(paste("RPKM value:", rpkm))
+
+[1] "RPKM value: 8"
+
+> #Comparison Operators
+
+> #Create test data
+
+> expression_a <- 15.5
+
+
+> expression_b <- 10.2
+
+> p_value <- 0.03
+
+> threshold <- 0.05
+
+> #Comparison operations
+
+> is_greater <- expression_a > expression_b        #TRUE
+
+> is_equal <- expression_a == expression_b         #FALSE
+
+> is_not_equal <- expression_a != expression_b     #TRUE
+
+> is_less_equal <- p_value <= threshold            #TRUE
+
+> is_significant <- p_value < 0.05                 #TRUE
+> 
+> 
+> #Display results with interpretation
+
+> print(paste("Gene A expression > Gene B:", is_greater))
+
+[1] "Gene A expression > Gene B: TRUE"
+
+> print(paste("P-value is significant:", is_significant))
+
+[1] "P-value is significant: TRUE"
+
+> #Logical Operators
+
+> #Test conditions
+
+> high_expression <- 15.0
+
+> low_expression <- 2.0
+
+> p_value_good <- 0.02
+
+> p_value_bad <- 0.08
+
+> fold_change <- 2.5
+
+> #AND operator (&) - both conditions must be true
+
+> significant_and_upregulated <- (p_value_good < 0.05) & (fold_change > 2.0)
+
+> print(paste("Significant AND upregulated:", significant_and_upregulated))
+
+#TRUE
+
+[1] "Significant AND upregulated: TRUE"
+> 
+> 
+> #OR operator (|) - either condition can be true
+> 
+> high_or_significant <- (high_expression > 10) | (p_value_bad < 0.05)
+
+> print(paste("High expression OR significant:", high_or_significant))  #TRUE
+
+[1] "High expression OR significant: TRUE"
+> 
+> 
+> #NOT operator (!) - reverses the logical value
+
+> not_significant <- !(p_value_good < 0.05)
+
+> print(paste("NOT significant:", not_significant))  #FALSE
+
+[1] "NOT significant: FALSE"
+> 
+> 
+> #Complex biological logic
+
+> differentially_expressed <- (p_value_good < 0.05) & (abs(fold_change) > 2.0)
+
+> print(paste("Differentially expressed:", differentially_expressed))
+
+[1] "Differentially expressed: TRUE"
+#Practical Example: Gene Classification
+> #Gene analysis workflow
+
+> gene_expression <- 12.5
+
+> p_value <- 0.02
+
+> fold_change <- 3.2
+
+> base_mean <- 100
+
+> #Define criteria
+
+> is_expressed <- base_mean > 10
+
+> is_significant <- p_value < 0.05
+
+> is_upregulated <- fold_change > 2.0
+
+> is_downregulated <- fold_change < 0.5
+> 
+> 
+> #Classify gene
+
+> if (is_expressed & is_significant & is_upregulated) {
++ gene_status <- "Significantly upregulated"
++ } else if (is_expressed & is_significant & is_downregulated) {
++ gene_status <- "Significantly downregulated"
++ } else {
++ gene_status <- "Not significantly changed"
++ }
+> 
+> 
+> print(gene_status)
+
+
+[1] "Significantly upregulated"
+
+>  #Vectors: The Foundation of R Data
+
+> #Numeric vectors (expression levels)
+
+> expression_levels <- c(12.5, 8.9, 15.2, 6.7, 11.3)
+
+> patient_ages <- c(45, 67, 23, 56, 34)
+> 
+> #Character vectors (gene names)
+
+> gene_names <- c("BRCA1", "TP53", "EGFR", "MYC", "RAS")
+
+> sample_types <- c("tumor", "normal", "tumor", "normal", "tumor")
+> 
+> 
+> #Logical vectors (significance status)
+
+> is_significant <- c(TRUE, FALSE, TRUE, FALSE, TRUE)
+
+> #Display vectors
+> print(gene_names)
+
+[1] "BRCA1" "TP53"  "EGFR"  "MYC"   "RAS"  
+> print(expression_levels)
+
+[1] 12.5  8.9 15.2  6.7 11.3
+
+> #Vector Operations
+
+> #Mathematical operations on vectors
+
+> expression_values <- c(10, 15, 8, 12, 20)
+
+> #Operations apply to each element
+
+> normalized <- expression_values / max(expression_values)
+
+> log_transformed <- log2(expression_values)
+
+> above_threshold <- expression_values > 10
+
+> 
+> 
+> print("Original values:")
+
+[1] "Original values:"
+> print(expression_values)
+
+[1] 10 15  8 12 20
+> print("Normalized values:")
+
+[1] "Normalized values:"
+> print(normalized)
+
+[1] 0.50 0.75 0.40 0.60 1.00
+> print("Above threshold:")
+
+[1] "Above threshold:"
+> print(above_threshold)
+
+[1] FALSE  TRUE FALSE  TRUE  TRUE
+
+> #Indexing Vectors
+
+> #Create a vector of gene expression values
+
+> gene_expr <- c(5.2, 12.8, 3.1, 15.6, 8.9)
+
+> gene_ids <- c("GENE001", "GENE002", "GENE003", "GENE004", "GENE005")
+
+> #Access elements by position (1-based indexing)
+
+> first_gene <- gene_expr[1]           #Gets 5.2
+
+> third_gene <- gene_expr[3]           #Gets 3.1
+
+> last_gene <- gene_expr[5]            #Gets 8.9
+> 
+> 
+> #Access multiple elements
+
+> first_three <- gene_expr[1:3]        #Gets first three values
+
+> selected <- gene_expr[c(1, 3, 5)]    #Gets 1st, 3rd, and 5th values
+> 
+> 
+> #Logical indexing (very powerful!)
+
+> high_expressed <- gene_expr[gene_expr > 10]  #Gets values > 10
+
+> print("Highly expressed genes:")
+
+[1] "Highly expressed genes:"
+
+> print(high_expressed)
+
+[1] 12.8 15.6
+
+> #Matrices: Two-Dimensional Gene Expression Data
+
+> #useful in gene expression data where rows are genes and columns are samples.
+
+> #Create expression matrix (5 genes x 3 samples)
+
+> expression_matrix <- matrix(
++     data = c(10.5, 8.2, 12.1, 6.8, 15.3,    #Sample 1
++              9.8, 7.5, 13.2, 5.9, 14.1,     #Sample 2
++              11.2, 8.8, 11.8, 7.2, 16.0),   #Sample 3
++     nrow = 5, 
++     ncol = 3,
++     byrow = FALSE  # Fill by columns (default)
++ )
+> 
+#Add row and column names
+
+> rownames(expression_matrix) <- c("BRCA1", "TP53", "EGFR", "MYC", "KRAS")
+> colnames(expression_matrix) <- c("Patient_1", "Patient_2", "Patient_3")
+> 
+> 
+> #Display the matrix
+
+> print(expression_matrix)
+
+
+      Patient_1 Patient_2 Patient_3
+BRCA1      10.5       9.8      11.2
+TP53        8.2       7.5       8.8
+EGFR       12.1      13.2      11.8
+MYC         6.8       5.9       7.2
+KRAS       15.3      14.1      16.0
+
+
+> #Matrix Operations
+
+> #Calculate statistics across dimensions
+
+> gene_means <- rowMeans(expression_matrix)    #Mean expression per gene
+
+> sample_means <- colMeans(expression_matrix)  #Mean expression per sample
+
+> print("Average expression per gene:")
+
+[1] "Average expression per gene:"
+
+> print(gene_means)
+
+
+    BRCA1      TP53      EGFR       MYC      KRAS 
+10.500000  8.166667 12.366667  6.633333 15.133333 
+
+
+> print("Average expression per sample:")
+
+[1] "Average expression per sample:"
+
+> print(sample_means)
+
+Patient_1 Patient_2 Patient_3 
+    10.58     10.10     11.00 
+> 
+> 
+> #Matrix indexing
+
+> brca1_expression <- expression_matrix[1, ]      #All samples for BRCA1
+
+> patient1_profile <- expression_matrix[, 1]      #All genes for Patient 1
+
+> specific_value <- expression_matrix[2, 3]       # TP53 in Patient 3
+> 
+> 
+> #Subset matrix
+
+> first_three_genes <- expression_matrix[1:3, ]   #First 3 genes, all samples
+
+> #Creating Lists for Biological Data
+
+> #Create a comprehensive sample information list
+
+> sample_data <- list(
++     sample_id = "SAMPLE_001",
++     patient_age = 45,
++     tissue_type = "breast",
++     treatment = c("chemotherapy", "radiation"),
++     expression_values = c(12.5, 8.9, 15.2, 6.7),
++     gene_names = c("BRCA1", "TP53", "EGFR", "MYC"),
++     is_responder = TRUE,
++     collection_date = "2024-03-15"
++ )
+> #Access list elements
+
+> print(sample_data$sample_id)
+
+[1] "SAMPLE_001"
+
+> print(sample_data$expression_values)
+
+[1] 12.5  8.9 15.2  6.7
+
+> print(sample_data[["patient_age"]])  #Alternative access method
+
+[1] 45
+
+> #Multi-Sample Study Organization
+
+> #Create study data with multiple samples
+
+> study_data <- list(
++ study_info = list(
++ title = "Breast Cancer Drug Response Study",
++ investigator = "Dr. Smith",
++ start_date = "2024-01-01"
++ ),
++ 
++ samples = list(
++     sample_1 = list(
++         id = "BC001",
++         age = 45,
++         response = "complete"
++     ),
++     sample_2 = list(
++         id = "BC002", 
++         age = 52,
++         response = "partial"
++     )
++ ),
++ 
++ expression_data = matrix(rnorm(100), nrow = 10),
++ gene_annotations = data.frame(
++     gene_id = paste0("GENE", 1:10),
++     symbol = paste0("SYM", 1:10)
++ )
++ 
++ )
+> 
+> 
+> #Access nested information
+
+> study_title <- study_data$study_info$title
+
+> first_sample_response <- study_data$samples$sample_1$response
+
+> #Data Frames critical for Biological Data Analysis , the Heart of Omics
+
+> #Create a patient data frame
+
+> patient_data <- data.frame(
++     patient_id = c("P001", "P002", "P003", "P004", "P005"),
++     age = c(45, 67, 23, 56, 34),
++     gender = c("F", "M", "F", "F", "M"),
++     tumor_size = c(2.3, 4.1, 1.8, 3.2, 2.9),
++     treatment_response = c("complete", "partial", "complete", "none", "partial"),
++     survival_months = c(24, 18, 30, 12, 22),
++     stringsAsFactors = FALSE  #Keep text as character, not factor
++ )
+
+> #Display the data frame
+
+> print(patient_data)
+
+  patient_id age gender tumor_size treatment_response survival_months
+1       P001  45      F        2.3           complete              24
+2       P002  67      M        4.1            partial              18
+3       P003  23      F        1.8           complete              30
+4       P004  56      F        3.2               none              12
+5       P005  34      M        2.9            partial              22
+
+> str(patient_data)  #Show structure
+
+'data.frame':	5 obs. of  6 variables:
+ $ patient_id        : chr  "P001" "P002" "P003" "P004" ...
+ $ age               : num  45 67 23 56 34
+ $ gender            : chr  "F" "M" "F" "F" ...
+ $ tumor_size        : num  2.3 4.1 1.8 3.2 2.9
+ $ treatment_response: chr  "complete" "partial" "complete" "none" ...
+ $ survival_months   : num  24 18 30 12 22
+
+> #Data Frame Operations
+
+> #Access columns
+
+> ages <- patient_data$age
+
+> tumor_sizes <- patient_data[, "tumor_size"]
+
+> patient_ids <- patient_data[, 1]
+> 
+> #Access rows
+
+> first_patient <- patient_data[1, ]
+
+> elderly_patients <- patient_data[patient_data$age > 50, ]
+> 
+> 
+> #Add new columns
+
+> patient_data$age_group <- ifelse(patient_data$age > 50, "elderly", "young")
+
+> patient_data$large_tumor <- patient_data$tumor_size > 3.0
+> 
+> 
+> #Summary statistics
+
+> summary(patient_data)
+
+     patient_id      age           gender    tumor_size   treatment_response
+ Length   :5    Min.   :23   Length   :5   Min.   :1.80   Length   :5       
+ N.unique :5    1st Qu.:34   N.unique :2   1st Qu.:2.30   N.unique :3       
+ N.blank  :0    Median :45   N.blank  :0   Median :2.90   N.blank  :0       
+ Min.nchar:4    Mean   :45   Min.nchar:1   Mean   :2.86   Min.nchar:4       
+ Max.nchar:4    3rd Qu.:56   Max.nchar:1   3rd Qu.:3.20   Max.nchar:8       
+                Max.   :67                 Max.   :4.10                     
+ survival_months     age_group large_tumor    
+ Min.   :12.0    Length   :5   Mode :logical  
+ 1st Qu.:18.0    N.unique :2   FALSE:3        
+ Median :22.0    N.blank  :0   TRUE :2        
+ Mean   :21.2    Min.nchar:5                  
+ 3rd Qu.:24.0    Max.nchar:7                  
+ Max.   :30.0  
+ 
+> mean(patient_data$age)
+
+[1] 45
+
+> table(patient_data$treatment_response)
+
+complete     none  partial 
+       2        1        2 
+
+# #Advanced data framing
+
+> #Filter data based on conditions
+
+> responders <- patient_data[patient_data$treatment_response %in% c("complete", "partial"), ]
+> young_females <- patient_data[patient_data$age < 50 & patient_data$gender == "F", ]
+
+> #Sort data
+
+> sorted_by_age <- patient_data[order(patient_data$age), ]
+
+> sorted_by_survival <- patient_data[order(-patient_data$survival_months), ] 
+
+#Descending
+> 
+> 
+> #Create summaries
+
+> response_summary <- table(patient_data$treatment_response)
+
+> age_by_response <- aggregate(age ~ treatment_response, data = patient_data, mean)
+> print(patient_data)
+
+  patient_id age gender tumor_size treatment_response survival_months age_group
+1       P001  45      F        2.3           complete              24     young
+2       P002  67      M        4.1            partial              18   elderly
+3       P003  23      F        1.8           complete              30     young
+4       P004  56      F        3.2               none              12   elderly
+5       P005  34      M        2.9            partial              22     young
+  large_tumor
+1       FALSE
+2        TRUE
+3       FALSE
+4        TRUE
+5       FALSE
+
+
+> #Understanding missing data
+
+> #occurs when Genes not detected in some samples
+
+> #Patient information not collected
+
+> #Technical failures in experiments
+
+> #Below detection limit measurements
+
+> #Create data with missing values
+
+> gene_expression <- c(10.5, NA, 12.3, 8.9, NA, 15.1)
+
+> patient_weights <- c(65.2, 70.1, NA, 68.5, 72.3)
+
+> #Check for missing values
+
+> has_missing <- is.na(gene_expression)
+
+> print("Missing values:")
+
+[1] "Missing values:"
+
+> print(has_missing)
+
+[1] FALSE  TRUE FALSE FALSE  TRUE FALSE
+> 
+> 
+> #Count missing values
+
+> missing_count <- sum(is.na(gene_expression))
+
+> print(paste("Number of missing values:", missing_count))
+
+[1] "Number of missing values: 2"
+> 
+> 
+> #Remove missing values
+
+> complete_expression <- gene_expression[!is.na(gene_expression)]
+
+> print("Complete data:")
+
+[1] "Complete data:"
+> print(complete_expression)
+
+[1] 10.5 12.3  8.9 15.1
+
+> #Handling Missing Data in Analysis
+
+> #Calculate statistics with missing data
+
+> expression_with_na <- c(10.2, 15.8, NA, 12.5, 8.9, NA, 14.2)
+
+> #This will return NA
+
+> mean_with_na <- mean(expression_with_na)
+
+> print(mean_with_na)  #NA
+
+[1] NA
+> 
+> 
+> #Remove NA values for calculation
+
+> mean_complete <- mean(expression_with_na, na.rm = TRUE)
+
+> print(paste("Mean expression:", mean_complete))
+
+[1] "Mean expression: 12.32"
+> 
+> 
+> #Other functions with na.rm
+
+> max_expr <- max(expression_with_na, na.rm = TRUE)
+
+> min_expr <- min(expression_with_na, na.rm = TRUE)
+
+> sd_expr <- sd(expression_with_na, na.rm = TRUE)
+
+> #Functions laboratory protocols that perform specific functions
+
+> #Your first function
+
+> #Simple function to calculate fold change
+
+> calculate_fold_change <- function(treatment, control) {
++     fold_change <- treatment / control
++     return(fold_change)
++ }
+
+> #Use the function
+
+> control_expr <- 5.2
+
+> treatment_expr <- 15.6
+
+> result <- calculate_fold_change(treatment_expr, control_expr)
+
+> print(paste("Fold change:", result))
+
+[1] "Fold change: 3"
+> #More complex biological functions
+
+> #Function to normalize gene expression data
+
+> normalize_expression <- function(expression_values, method = "max") {
++     if (method == "max") {
++         normalized <- expression_values / max(expression_values, na.rm = TRUE)
++     } else if (method == "mean") {
++         normalized <- expression_values / mean(expression_values, na.rm = TRUE)
++     } else if (method == "zscore") {
++         normalized <- (expression_values - mean(expression_values, na.rm = TRUE)) / 
++             sd(expression_values, na.rm = TRUE)
++     }
++     return(normalized)
++ }
+
+> #Test the function
+
+> raw_expression <- c(100, 150, 75, 200, 125)
+
+> normalized_max <- normalize_expression(raw_expression, "max")
+
+> normalized_zscore <- normalize_expression(raw_expression, "zscore")
+
+> 
+> 
+> print("Original values:")
+
+[1] "Original values:"
+
+> print(raw_expression)
+
+[1] 100 150  75 200 125
+
+> print("Max normalized:")
+
+[1] "Max normalized:"
+
+> print(normalized_max)
+
+[1] 0.500 0.750 0.375 1.000 0.625
+
+> print("Z-score normalized:")
+
+[1] "Z-score normalized:"
+> print(normalized_zscore)
+
+[1] -0.6238503  0.4159002 -1.1437255  1.4556507 -0.1039750
+
+> #putting all learning in one program
+> 
+> # ==========================================
+> # STEP 1: Create sample gene expression dataset
+> # ==========================================
+> 
+> set.seed(123)
+> 
+> # Sample information
+
+> sample_info <- data.frame(
++   sample_id = paste0("SAMPLE_", 1:6),
++   condition = rep(c("control", "treatment"), each = 3),
++   batch = rep(1:2, times = 3),
++   patient_age = c(45, 52, 38, 49, 56, 41)
++ )
+> 
+> # Gene expression data
+> expression_data <- data.frame(
++   BRCA1 = c(10.2, 9.8, 11.1, 15.1, 16.2, 14.8),
++   TP53 = c(8.5, 8.9, 8.1, 8.8, 9.2, 8.6),
++   EGFR = c(12.5, 11.8, 13.1, 18.9, 19.5, 17.8),
++   MYC = c(6.2, 5.9, 6.8, 6.5, 6.1, 6.9),
++   KRAS = c(14.1, 13.8, 14.5, 16.8, 17.2, 16.1)
++ )
+> 
+> 
+
+> # ==========================================
+> # STEP 2: Combine data
+> # ==========================================
+> 
+> complete_data <- cbind(sample_info, expression_data)
+> 
+> print("Complete dataset:")
+
+[1] "Complete dataset:"
+> print(complete_data)
+
+  sample_id condition batch patient_age BRCA1 TP53 EGFR MYC KRAS
+1  SAMPLE_1   control     1          45  10.2  8.5 12.5 6.2 14.1
+2  SAMPLE_2   control     2          52   9.8  8.9 11.8 5.9 13.8
+3  SAMPLE_3   control     1          38  11.1  8.1 13.1 6.8 14.5
+4  SAMPLE_4 treatment     2          49  15.1  8.8 18.9 6.5 16.8
+5  SAMPLE_5 treatment     1          56  16.2  9.2 19.5 6.1 17.2
+6  SAMPLE_6 treatment     2          41  14.8  8.6 17.8 6.9 16.1
+> 
+> 
+> # ==========================================
+> # STEP 3: Separate control and treatment
+> # ==========================================
+> 
+> control_samples <- complete_data[
++   complete_data$condition == "control", ]
+
+> 
+> treatment_samples <- complete_data[
++   complete_data$condition == "treatment", ]
+> 
+> 
+> # ==========================================
+> # STEP 4: Define differential expression function
+> # ==========================================
+> 
+> diff_expression_analysis <- function(control_expr, treatment_expr) {
++ 
++   control_mean <- mean(control_expr, na.rm = TRUE)
++ 
++   treatment_mean <- mean(treatment_expr, na.rm = TRUE)
++ 
++   fold_change <- treatment_mean / control_mean
++ 
++   test_result <- t.test(treatment_expr, control_expr)
++ 
++   p_value <- test_result$p.value
++ 
++   significant <- p_value < 0.05
++ 
++   return(list(
++     control_mean = control_mean,
++     treatment_mean = treatment_mean,
++     fold_change = fold_change,
++     p_value = p_value,
++     significant = significant
++   ))
++ }
+> 
+> 
+> # ==========================================
+> # STEP 5: Analyze all five genes
+> # ==========================================
+> 
+> gene_names <- c("BRCA1", "TP53", "EGFR", "MYC", "KRAS")
+> 
+> analysis_results <- list()
+> 
+> for (gene in gene_names) {
++ 
++   control_expr <- control_samples[[gene]]
++ 
++   treatment_expr <- treatment_samples[[gene]]
++ 
++   analysis_results[[gene]] <- diff_expression_analysis(
++     control_expr,
++     treatment_expr
++   )
++ 
++ }
+> 
+> 
+> # ==========================================
+> # STEP 6: Summarize results
+> # ==========================================
+> 
+> results_summary <- data.frame(
++ 
++   gene = gene_names,
++ 
++   control_mean = sapply(
++     analysis_results,
++     function(x) round(x$control_mean, 2)
++   ),
++ 
++   treatment_mean = sapply(
++     analysis_results,
++     function(x) round(x$treatment_mean, 2)
++   ),
++ 
++   fold_change = sapply(
++     analysis_results,
++     function(x) round(x$fold_change, 2)
++   ),
++ 
++   p_value = sapply(
++     analysis_results,
++     function(x) round(x$p_value, 4)
++   ),
++ 
++   significant = sapply(
++     analysis_results,
++     function(x) x$significant
++   )
++ 
++ )
+> 
+> print("Analysis Summary:")
+
+[1] "Analysis Summary:"
+
+> print(results_summary)
+
+       gene control_mean treatment_mean fold_change p_value significant
+BRCA1 BRCA1        10.37          15.37        1.48  0.0010        TRUE
+TP53   TP53         8.50           8.87        1.04  0.2800       FALSE
+EGFR   EGFR        12.47          18.73        1.50  0.0008        TRUE
+MYC     MYC         6.30           6.50        1.03  0.6000       FALSE
+KRAS   KRAS        14.13          16.70        1.18  0.0045        TRUE
+> 
+> 
+> # ==========================================
+> # STEP 7: Identify significant genes
+> # ==========================================
+> 
+> significant_genes <- results_summary[
++   results_summary$significant == TRUE, ]
+> 
+> upregulated_genes <- significant_genes[
++   significant_genes$fold_change > 1, ]
+> 
+> downregulated_genes <- significant_genes[
++   significant_genes$fold_change < 1, ]
+> 
+> 
+> # ==========================================
+> # STEP 8: Print final results
+> # ==========================================
+> 
+> print(paste(
++   "Number of significantly upregulated genes:",
++   nrow(upregulated_genes)
++ ))
+
+[1] "Number of significantly upregulated genes: 3"
+> 
+> print(paste(
++   "Number of significantly downregulated genes:",
++   nrow(downregulated_genes)
++ ))
+
+[1] "Number of significantly downregulated genes: 0"
+> 
+> print("Upregulated genes:")
+
+[1] "Upregulated genes:"
+
+> print(upregulated_genes)
+
+       gene control_mean treatment_mean fold_change p_value significant
+BRCA1 BRCA1        10.37          15.37        1.48  0.0010        TRUE
+EGFR   EGFR        12.47          18.73        1.50  0.0008        TRUE
+KRAS   KRAS        14.13          16.70        1.18  0.0045        TRUE
+> 
+> print("Downregulated genes:")
+
+[1] "Downregulated genes:"
+
+> print(downregulated_genes)
+[1] gene           control_mean   treatment_mean fold_change    p_value       
+[6] significant   
+<0 rows> (or 0-length row.names)
+> 
+> 
+> # ==========================================
+> # STEP 9: Create fold change bar chart
+> # ==========================================
+> 
+> barplot(
++   results_summary$fold_change,
++   names.arg = results_summary$gene,
++   main = "Gene Expression Fold Changes",
++   xlab = "Genes",
++   ylab = "Fold Change",
++   col = "skyblue",
++   border = "black"
++ )
+> 
+> abline(h = 1, lty = 2, col = "red")
+
+
+# ==========================================================
+# EXPLANATION OF THE COMPLETE GENE EXPRESSION ANALYSIS
+# ==========================================================
+
+
+# 1. set.seed(123) is used to generate reproducible random numbers.
+
+# It ensures that random values remain the same whenever the code is executed again.
+
+# This is useful for reproducibility in scientific research.
+
+
+# 2. data.frame() is used to create a tabular data structure.
+
+# It organizes information into rows and columns.
+
+# Here, sample information such as sample ID, condition, batch, and patient age is stored.
+
+
+# 3. paste0() combines text and numbers without adding spaces.
+
+# It is used to generate sample names such as SAMPLE_1, SAMPLE_2, and SAMPLE_3.
+
+
+# 4. c() combines multiple values into a vector.
+
+# It is used to store sample conditions, patient ages, and gene expression values.
+
+
+# 5. rep() repeats values or sequences.
+
+# It is used to assign three control samples and three treatment samples.
+
+# It also generates the batch information for all six samples.
+
+
+# 6. expression_data stores the expression measurements of five genes.
+
+# These genes are BRCA1, TP53, EGFR, MYC, and KRAS.
+
+# Each gene contains six expression values corresponding to six samples.
+
+
+# 7. cbind() combines two datasets column-wise.
+
+# It joins sample information and gene expression measurements into one dataset.
+
+# The resulting dataset is stored in complete_data.
+
+
+# 8. print() displays information and results in the R console.
+
+# It is used to display the complete dataset and final analysis summary.
+
+
+# 9. The $ operator accesses a particular column from a data frame or an element from a list.
+
+# For example, complete_data$condition accesses the condition column.
+
+
+# 10. The == operator checks whether two values are equal.
+
+# It is used to identify samples belonging to the control and treatment groups.
+
+
+# 11. control_samples stores only the samples belonging to the control group.
+
+# treatment_samples stores only the samples belonging to the treatment group.
+
+# This separation allows comparison of gene expression between the two conditions.
+
+
+# 12. function() is used to create a user-defined function.
+
+# Here, diff_expression_analysis() performs differential gene expression calculations.
+
+# It accepts control and treatment expression values as input.
+
+
+# 13. mean() calculates the arithmetic average of gene expression values.
+
+# control_mean represents the average expression in the control group.
+
+# treatment_mean represents the average expression in the treatment group.
+
+
+# 14. Fold change measures the relative difference in gene expression between two groups.
+
+# It is calculated by dividing the treatment mean by the control mean.
+
+# Fold change greater than 1 indicates increased expression in treatment.
+
+# Fold change less than 1 indicates decreased expression in treatment.
+
+# Fold change equal to 1 indicates no difference in the group means.
+
+
+# 15. t.test() performs a statistical comparison between two groups.
+
+# It evaluates whether the observed difference in their means is statistically significant.
+
+# In this program, it compares treatment expression values with control expression values.
+
+
+# 16. $p.value extracts the p-value from the t-test result.
+
+# A p-value helps assess the statistical evidence against the null hypothesis.
+
+# A p-value below 0.05 is considered statistically significant using the selected threshold.
+
+
+# 17. The < operator checks whether one numerical value is smaller than another.
+
+# Here, p_value < 0.05 determines whether a gene is statistically significant.
+
+
+# 18. significant stores the TRUE or FALSE result of the statistical comparison.
+
+# TRUE indicates that the p-value is below 0.05.
+
+# FALSE indicates that the p-value is equal to or above 0.05.
+
+
+# 19. list() stores multiple types of analysis results together.
+
+# It stores control mean, treatment mean, fold change, p-value, and significance status.
+
+
+# 20. return() sends the calculated results back from the user-defined function.
+
+
+# 21. c() creates a vector containing the names of all five genes.
+
+# gene_names is used to perform the same analysis on every gene.
+
+
+# 22. list() creates an empty list called analysis_results.
+
+# This list stores the differential expression results for each gene.
+
+
+# 23. for() is a looping function used to repeat the same instructions.
+
+# The loop processes BRCA1, TP53, EGFR, MYC, and KRAS one by one.
+
+
+# 24. [[ ]] extracts a particular column or list element by its name.
+
+# control_samples[[gene]] extracts the current gene's control expression values.
+
+# treatment_samples[[gene]] extracts the current gene's treatment expression values.
+
+
+# 25. analysis_results[[gene]] stores the calculated results for each gene.
+
+# This allows all gene analysis results to be accessed separately.
+
+
+# 26. sapply() applies a function to each element of a list.
+
+# It extracts the required statistical values from all five gene results.
+
+
+# 27. function(x) creates a small anonymous function.
+
+# Here, x represents the analysis result of one particular gene.
+
+
+# 28. round() rounds numerical values to a specified number of decimal places.
+
+# Two decimal places are used for mean expression and fold change.
+
+# Four decimal places are used for p-values.
+
+
+# 29. data.frame() combines the extracted results into a summary table.
+
+# The table contains gene names, control means, treatment means, fold changes, p-values, and significance status.
+
+
+# 30. results_summary provides an overview of the differential expression analysis.
+
+# It allows the expression patterns of all five genes to be compared easily.
+
+
+# 31. The [] operator is used to select specific rows and columns from a data frame.
+
+# It is used to extract genes that satisfy particular conditions.
+
+
+# 32. significant_genes contains genes with statistically significant results.
+
+# Only genes with TRUE in the significant column are selected.
+
+
+# 33. upregulated_genes identifies significantly expressed genes with fold change greater than 1.
+
+# These genes show higher average expression in the treatment group.
+
+
+# 34. downregulated_genes identifies significantly expressed genes with fold change less than 1.
+
+# These genes show lower average expression in the treatment group.
+
+
+# 35. paste() combines text and numerical values into a single character string.
+
+# It is used to display the number of significantly upregulated and downregulated genes.
+
+
+# 36. nrow() counts the number of rows in a data frame.
+
+# It is used to calculate the number of significant upregulated and downregulated genes.
+
+
+# 37. barplot() creates a bar chart to visualize fold changes for all five genes.
+
+# Each bar represents the fold change of one gene.
+
+# The x-axis represents gene names.
+
+# The y-axis represents fold change values.
+
+
+# 38. names.arg specifies the labels displayed below each bar.
+
+# Here, the gene names are displayed on the x-axis.
+
+
+# 39. main specifies the title of the bar chart.
+
+# xlab and ylab specify the labels of the x-axis and y-axis.
+
+
+# 40. col specifies the colour of the bars.
+
+# border specifies the colour of the bar outlines.
+
+
+# 41. abline() adds a reference line to the bar chart.
+
+# The horizontal line at fold change = 1 represents no change in average expression.
+
+# Bars above this line indicate increased expression.
+
+# Bars below this line indicate decreased expression.
+
+
+# 42. lty = 2 specifies a dashed line style.
+
+# col = "red" makes the reference line red.
+
+
+# ==========================================================
+# FINAL BIOLOGICAL INTERPRETATION
+# ==========================================================
+
+
+# This analysis compares the expression of five genes between control and treatment samples.
+
+# It calculates the average expression of each gene in both groups.
+
+# Fold change is used to identify the direction and magnitude of expression differences.
+
+# The t-test is used to evaluate statistical differences between the two groups.
+
+# Genes with p-values below 0.05 are classified as statistically significant.
+
+# Significantly upregulated genes have fold change greater than 1.
+
+# Significantly downregulated genes have fold change less than 1.
+
+# The final summary table and bar chart help interpret the gene expression patterns.
+
+# This workflow demonstrates the application of basic R programming concepts in bioinformatics.
+
+
+# ==========================================================
+# IMPORTANT SCIENTIFIC NOTE
+# ==========================================================
+
+
+# This is an educational example using a small simulated dataset.
+
+# The analysis uses separate t-tests for five genes.
+
+# Multiple-testing correction has not been performed.
+
+# Batch effects have not been included in the statistical model.
+
+# Therefore, the results should be interpreted as a basic demonstration rather than a validated biological conclusion.
+
+
+# ==========================================================
+# FOLD CHANGE CALCULATION
+# ==========================================================
+
+# Calculate fold change by dividing treatment expression
+# by control expression.
+
+fold_change <- treatment / control
+
+# return() sends the calculated fold change value
+# back to the calling function.
+
+return(fold_change)
+
+}
+
+
+# ==========================================================
+# COMMON MISTAKES TO AVOID IN R PROGRAMMING
+# ==========================================================
+
+
+# 1. OVERWRITING BUILT-IN FUNCTIONS
+
+# Incorrect approach:
+
+# mean <- 100
+
+# This overwrites the built-in mean() function.
+# As a result, mean() may no longer work as expected.
+
+# Correct approach:
+
+sample_mean <- 100
+
+average_expression <- 100
+
+# Explanation:
+# Always use meaningful variable names.
+# Avoid using the names of existing R functions
+# as variable names.
+
+
+# ==========================================================
+
+
+# 2. NOT HANDLING MISSING VALUES
+
+# Incorrect approach:
+
+expression_data <- c(10.5, NA, 12.3, 8.9)
+
+mean_expr <- mean(expression_data)
+
+# Problem:
+# NA represents a missing value in R.
+# By default, mean() returns NA if the vector
+# contains a missing value.
+
+# Correct approach:
+
+mean_expr <- mean(expression_data, na.rm = TRUE)
+
+# Explanation:
+# na.rm = TRUE tells R to remove missing values
+# before calculating the mean.
+# This allows the average to be calculated
+# using only the available numerical values.
+
+
+# ==========================================================
+
+
+# 3. INCONSISTENT DATA TYPES
+
+# Incorrect approach:
+
+sample_ids <- c("SAMPLE_1", "SAMPLE_2", 3, "SAMPLE_4")
+
+# Problem:
+# The vector contains both character and numerical values.
+# R automatically converts the numerical value 3
+# into a character value to maintain a consistent data type.
+
+# Correct approach:
+
+sample_ids <- c("SAMPLE_1", "SAMPLE_2", "SAMPLE_3", "SAMPLE_4")
+
+# Explanation:
+# All sample IDs should follow the same character format.
+# Consistent data types help avoid unexpected results
+# during data processing and analysis.
+
+
+# ==========================================================
+# END OF COMMON MISTAKES
+# ==========================================================
+
